@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 1 — Login Form with Validation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== 3D ROTATING CUBE BACKGROUND ===== -->
+  <div class="cube-scene">
+    <div class="cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face left"></div>
+      <div class="face right"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+
+  <!-- Ambient glow blobs -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <!-- ===== MAIN PAGE ===== -->
+  <div class="page">
+
+    <div class="task-badge">📋 Task 1 — Login Form with Validation</div>
+
+    <div class="card-scene">
+      <div class="card-shadow" id="cardShadow"></div>
+
+      <div class="card" id="card">
+        <div class="card-inner-glow"></div>
+
+        <!-- Card Header -->
+        <div class="header">
+          <div class="header-row">
+            <div class="icon-box">🔐</div>
+            <h1>Sign In</h1>
+          </div>
+          <p class="subtitle">Access your developer account</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+
+          <!-- Email Field -->
+          <div class="field">
+            <div class="field-label-row">
+              <label for="email">Email Address</label>
+            </div>
+            <div class="input-wrap">
+              <input
+                type="email"
+                id="email"
+                placeholder="yourname@company.com"
+                autocomplete="off"
+              />
+              <span class="input-suffix" id="emailIcon"></span>
+            </div>
+            <div class="validation-msg" id="emailMsg">
+              <span class="vdot"></span>
+              <span class="msg-text"></span>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="field">
+            <div class="field-label-row">
+              <label for="password">Password</label>
+            </div>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="off"
+              />
+              <button type="button" class="eye-btn" id="eyeBtn" title="Toggle password">👁</button>
+            </div>
+            <div class="validation-msg" id="passMsg">
+              <span class="vdot"></span>
+              <span class="msg-text"></span>
+            </div>
+          </div>
+
+          <!-- Forgot Password -->
+          <div class="forgot-row">
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn" id="submitBtn">
+            <span class="btn-label">Sign In →</span>
+          </button>
+
+        </form>
+
+        <!-- Divider -->
+        <div class="divider">or continue with</div>
+
+        <!-- Footer -->
+        <div class="footer">
+          New here? <a href="#">Create a free account</a>
+        </div>
+
+        <!-- Success Overlay -->
+        <div class="success-overlay" id="successOverlay">
+          <div class="success-ring">✓</div>
+          <div class="success-title">Login Successful!</div>
+          <div class="success-sub">Redirecting to dashboard…</div>
+        </div>
+
+      </div><!-- /.card -->
+    </div><!-- /.card-scene -->
+
+  </div><!-- /.page -->
+
+  <script src="script.js"></script>
+</body>
+</html>

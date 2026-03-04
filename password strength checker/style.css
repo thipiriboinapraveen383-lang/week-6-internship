@@ -1,0 +1,518 @@
+/* ============================================================
+   TASK 2 — PASSWORD STRENGTH CHECKER
+   style.css
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg:      #0a0208;
+  --surface: #110d14;
+  --border:  rgba(168, 85, 247, 0.15);
+  --accent:  #a855f7;
+  --accent2: #ec4899;
+
+  /* Strength level colours */
+  --c1: #ef4444;   /* Too Weak  */
+  --c2: #f97316;   /* Weak      */
+  --c3: #eab308;   /* Fair      */
+  --c4: #84cc16;   /* Strong    */
+  --c5: #22c55e;   /* Very Strong */
+
+  --text:    #f0e6ff;
+  --muted:   #6b5f7a;
+  --met-clr: #86efac;   /* green text when criterion is met */
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* ---------- 3D Spinning Rings ---------- */
+.rings-scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ring-wrap {
+  transform-style: preserve-3d;
+  animation: spinWrap 25s linear infinite;
+  position: relative;
+  width: 840px;
+  height: 840px;
+}
+
+@keyframes spinWrap {
+  from { transform: rotateX(70deg) rotateZ(0deg); }
+  to   { transform: rotateX(70deg) rotateZ(360deg); }
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.ring-1 { width: 300px; height: 300px; opacity: 0.10; }
+.ring-2 { width: 480px; height: 480px; opacity: 0.07; border-color: var(--accent2); }
+.ring-3 { width: 660px; height: 660px; opacity: 0.05; }
+.ring-4 { width: 840px; height: 840px; opacity: 0.04; border-color: var(--accent2); }
+
+/* ---------- Floating Particles (injected by JS) ---------- */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0)      scale(1); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-100vh) scale(0); opacity: 0; }
+}
+
+/* ---------- Page Layout ---------- */
+.page {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ---------- Task Badge ---------- */
+.task-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+/* ---------- 3D Card ---------- */
+.card {
+  background: rgba(17, 13, 20, 0.88);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 44px 42px;
+  width: 460px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.08s ease;
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, 0.08),
+    0 30px 70px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Sheen top border */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 15%; right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+}
+
+/* ---------- Floating Orbs (decorative) ---------- */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+  animation: drift 4s ease-in-out infinite alternate;
+}
+.orb1 {
+  width: 120px; height: 120px;
+  top: -40px; right: -20px;
+  background: rgba(168, 85, 247, 0.25);
+}
+.orb2 {
+  width: 80px; height: 80px;
+  bottom: -20px; left: 10px;
+  background: rgba(236, 72, 153, 0.2);
+  animation-delay: -2s;
+}
+@keyframes drift {
+  from { transform: translateY(0px); }
+  to   { transform: translateY(-12px); }
+}
+
+/* ---------- Card Header ---------- */
+.header { margin-bottom: 28px; }
+
+.header-icon {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 8px;
+  animation: wiggle 3s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(-5deg); }
+  75%       { transform: rotate(5deg); }
+}
+
+.header h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, var(--text) 30%, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 300;
+}
+
+/* ---------- Password Input ---------- */
+.input-row { margin-bottom: 26px; }
+
+.input-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.pw-wrap { position: relative; }
+
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 14px 50px 14px 18px;
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+  border-color: var(--accent);
+  background: rgba(168, 85, 247, 0.06);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12), 0 0 25px rgba(168, 85, 247, 0.05);
+}
+
+.eye-toggle {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 18px;
+  transition: color 0.2s;
+}
+.eye-toggle:hover { color: var(--text); }
+
+/* ---------- Strength Meter ---------- */
+.strength-section { margin-bottom: 22px; }
+
+.strength-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.strength-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.strength-label-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  transition: color 0.4s;
+}
+
+/* 5-segment bar */
+.strength-bars {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.sbar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+/* Sheen on active bar */
+.sbar.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), transparent);
+}
+
+/* Score row */
+.score-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.score-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+/* ---------- Criteria Grid ---------- */
+.criteria-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.criteria-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.criterion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.criterion.met {
+  background: rgba(34, 197, 94, 0.06);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.crit-icon {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.criterion.met .crit-icon {
+  background: rgba(34, 197, 94, 0.15);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.3);
+}
+
+.crit-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.3s;
+  line-height: 1.2;
+}
+
+.criterion.met .crit-text {
+  color: var(--met-clr);
+}
+
+/* ---------- Score Display ---------- */
+.score-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.score-display.active {
+  background: rgba(168, 85, 247, 0.06);
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.score-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.score-emoji {
+  font-size: 28px;
+  transition: transform 0.2s;
+}
+.score-emoji.bounce {
+  animation: emojiPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes emojiPop {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.4); }
+}
+
+.score-num {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.score-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Circular SVG progress ring */
+.score-progress { position: relative; width: 60px; height: 60px; }
+
+.progress-bg   { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 4; }
+.progress-fill {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.6s ease, stroke 0.4s;
+}
+
+.progress-label {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+/* ---------- Generate Button ---------- */
+.gen-btn {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.3);
+}
+
+.gen-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.gen-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(168, 85, 247, 0.4);
+}
+.gen-btn:hover::before { opacity: 1; }
+.gen-btn:active { transform: translateY(0); }
+
+.gen-btn span { position: relative; z-index: 1; }
+
+/* ---------- Toast Notification ---------- */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--met-clr);
+  transition: transform 0.3s ease;
+  z-index: 100;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }

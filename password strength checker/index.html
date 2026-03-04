@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 2 — Password Strength Checker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== 3D SPINNING RINGS BACKGROUND ===== -->
+  <div class="rings-scene">
+    <div class="ring-wrap">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="ring ring-4"></div>
+    </div>
+  </div>
+
+  <!-- Floating particles (injected by JS) -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ===== MAIN PAGE ===== -->
+  <div class="page">
+
+    <div class="task-badge">🛡 Task 2 — Password Strength Checker</div>
+
+    <div class="card" id="card">
+
+      <!-- Floating glow orbs (decorative) -->
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+
+      <!-- Card Header -->
+      <div class="header">
+        <span class="header-icon">🔑</span>
+        <h1>Password Strength</h1>
+        <p>Type a password to analyse its security score</p>
+      </div>
+
+      <!-- Password Input -->
+      <div class="input-row">
+        <label class="input-label" for="pwInput">Your Password</label>
+        <div class="pw-wrap">
+          <input
+            type="password"
+            id="pwInput"
+            placeholder="Enter password to analyse…"
+            autocomplete="off"
+          />
+          <button class="eye-toggle" id="eyeToggle" title="Show / hide password">👁</button>
+        </div>
+      </div>
+
+      <!-- Strength Meter -->
+      <div class="strength-section">
+        <div class="strength-header">
+          <span class="strength-title">Strength Meter</span>
+          <span class="strength-label-text" id="strengthLabel">—</span>
+        </div>
+
+        <!-- 5-segment bar -->
+        <div class="strength-bars">
+          <div class="sbar" id="sb1"></div>
+          <div class="sbar" id="sb2"></div>
+          <div class="sbar" id="sb3"></div>
+          <div class="sbar" id="sb4"></div>
+          <div class="sbar" id="sb5"></div>
+        </div>
+
+        <div class="score-row">
+          <span class="score-badge" id="scoreBadge">0 / 6 criteria met</span>
+        </div>
+      </div>
+
+      <!-- Security Criteria Grid -->
+      <div class="criteria-title">Security Criteria</div>
+      <div class="criteria-grid">
+
+        <div class="criterion" id="crit-len">
+          <div class="crit-icon" data-orig="📏">📏</div>
+          <div class="crit-text">8+ characters</div>
+        </div>
+
+        <div class="criterion" id="crit-upper">
+          <div class="crit-icon" data-orig="🔠">🔠</div>
+          <div class="crit-text">Uppercase letter</div>
+        </div>
+
+        <div class="criterion" id="crit-lower">
+          <div class="crit-icon" data-orig="🔡">🔡</div>
+          <div class="crit-text">Lowercase letter</div>
+        </div>
+
+        <div class="criterion" id="crit-num">
+          <div class="crit-icon" data-orig="🔢">🔢</div>
+          <div class="crit-text">Number (0–9)</div>
+        </div>
+
+        <div class="criterion" id="crit-special">
+          <div class="crit-icon" data-orig="⚡">⚡</div>
+          <div class="crit-text">Special character</div>
+        </div>
+
+        <div class="criterion" id="crit-len16">
+          <div class="crit-icon" data-orig="💪">💪</div>
+          <div class="crit-text">16+ characters</div>
+        </div>
+
+      </div>
+
+      <!-- Score Display with circular progress ring -->
+      <div class="score-display" id="scoreDisplay">
+        <div class="score-left">
+          <div class="score-emoji" id="scoreEmoji">🔒</div>
+          <div class="score-info">
+            <div class="score-num" id="scoreNum">0%</div>
+            <div class="score-sub">Security score</div>
+          </div>
+        </div>
+
+        <div class="score-progress">
+          <svg width="60" height="60" viewBox="0 0 60 60">
+            <circle class="progress-bg"   cx="30" cy="30" r="26" />
+            <circle class="progress-fill" cx="30" cy="30" r="26"
+              id="progressRing"
+              stroke="#a855f7"
+              stroke-dasharray="163.4"
+              stroke-dashoffset="163.4"
+            />
+          </svg>
+          <div class="progress-label" id="progressLabel">0%</div>
+        </div>
+      </div>
+
+      <!-- Generate Strong Password button -->
+      <button class="gen-btn" id="suggestBtn">
+        <span id="btnText">⚡ Generate Strong Password</span>
+      </button>
+
+    </div><!-- /.card -->
+
+  </div><!-- /.page -->
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">✓ Copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
